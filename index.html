@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тайный Санта 2026</title>
+  <style>
+    :root {
+      --bg: #090c12;
+      --glass: rgba(24, 29, 39, 0.58);
+      --glass-high: rgba(36, 43, 58, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-highlight: rgba(255, 255, 255, 0.22);
+      --accent: #ff9f96;
+      --accent-dark: #451512;
+      --tree: #6ee7b7;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 40px;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(251, 113, 133, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12), transparent 50%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+      animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 10px 30px rgba(0, 0, 0, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .brand-pill h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .tree-icon {
+      color: var(--tree);
+      width: 24px;
+      height: 24px;
+      transform-origin: bottom center;
+      animation: treeSway 3.8s ease-in-out infinite;
+    }
+
+    @keyframes treeSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(24px) saturate(155%);
+      -webkit-backdrop-filter: blur(24px) saturate(155%);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        0 18px 45px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+
+    .panel-anim {
+      animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .field { margin-bottom: 16px; }
+
+    .field label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      opacity: 0.85;
+      margin-bottom: 8px;
+      padding-left: 2px;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: var(--glass-high);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      padding: 13px 16px;
+      border-radius: 15px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input::placeholder, textarea::placeholder { color: rgba(156, 163, 175, 0.65); }
+
+    input:focus, textarea:focus {
+      background: rgba(45, 54, 72, 0.85);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 159, 150, 0.14);
+    }
+
+    textarea { resize: vertical; }
+
+    .hint-gray {
+      margin-top: 6px;
+      padding-left: 4px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #6b7280;
+    }
+
+    .btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 15px;
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(1px) scale(0.985); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--accent-dark);
+      box-shadow: 0 8px 22px rgba(255, 159, 150, 0.22);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      margin-top: 10px;
+    }
+
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .btn-warn {
+      background: rgba(248, 113, 113, 0.14);
+      border-color: rgba(248, 113, 113, 0.28);
+      color: #fca5a5;
+      margin-top: 8px;
+    }
+
+    .profile-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      margin-bottom: 16px;
+    }
+
+    .avatar-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(110, 231, 183, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      color: var(--tree);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wait-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .target-box {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 159, 150, 0.09);
+      border: 1px solid rgba(255, 159, 150, 0.26);
+    }
+
+    .target-caption {
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .target-person {
+      font-size: 21px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .target-wish-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+
+    .target-wish {
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .footer-area { margin-top: auto; padding-top: 40px; text-align: center; }
+
+    .admin-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #6b7280;
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .admin-btn:hover {
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .admin-gate { margin-top: 12px; text-align: left; border-radius: 22px; }
+
+    .participants-count {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .admin-list-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .admin-user-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--glass-high);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .admin-user-num {
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 22px;
+    }
+
+    .admin-empty-msg {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 4px;
+    }
+
+    .hidden { display: none !important; }
+    svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="wrapper">
+    <div class="header">
+      <div class="brand-pill">
+        <svg class="tree-icon" viewBox="0 0 24 24">
+          <path d="M12 2L6.5 10H9.8L5.2 16.5H10.5V21H13.5V16.5H18.8L14.2 10H17.5L12 2Z"/>
+        </svg>
+        <h1>Тайный Санта 2026</h1>
+      </div>
+      <div>
+        <div class="status-chip">
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;">
+            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+          </svg>
+          <span id="status">Участников: 0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div id="auth" class="panel-anim">
+        <div class="field">
+          <label>
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            Имя и фамилия
+          </label>
+          <input id="name" placeholder="Тунтун Сахур">
+        </div>
+
+        <div class="field">
+          <label>
+            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            PIN-код (4 цифры)
+          </label>
+          <input id="pin" type="number" placeholder="••••">
+        </div>
+
+        <div class="field">
+          <label>
+            <svg viewBox="0 0 24 24"><path d="M20 7h-2.18A3 3 0 0 0 15 3c-1.3 0-2.4.84-2.82 2H11.82A3 3 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v3a1 1 0 0 0 1 1h1v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2z"/></svg>
+            Пожелание к подарку
+          </label>
+          <textarea id="wish" rows="3" placeholder="Напиши пожелание..."></textarea>
+          <div class="hint-gray">Если входишь повторно, писать желание не обязательно.</div>
+        </div>
+
+        <button id="loginBtn" class="btn btn-accent">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          Войти / Сохранить
+        </button>
+      </div>
+
+      <div id="cabinet" class="panel-anim hidden">
+        <div class="profile-box">
+          <div class="avatar-circle">
+            <svg viewBox="0 0 24 24" style="width:22px;height:22px;">
+              <path d="M12 2L6.5 10H9.8L5.2 16.5H10.5V21H13.5V16.5H18.8L14.2 10H17.5L12 2Z"/>
+            </svg>
+          </div>
+          <div id="meInfo" style="font-size:14px;line-height:1.4;"></div>
+        </div>
+
+        <div id="waitBox" class="wait-box">
+          <svg viewBox="0 0 24 24" style="width:20px;height:20px;color:var(--tree);">
+            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+          </svg>
+          <span>Жеребьёвка ещё не проведена. Как только организатор запустит её, здесь появятся получатель и его пожелание.</span>
+        </div>
+
+        <div id="result" class="target-box panel-anim hidden"></div>
+
+        <button id="logoutBtn" class="btn btn-glass">
+          <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+          Выйти
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-area">
+      <button id="toggleAdminBtn" class="admin-btn">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;">
+          <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/>
+        </svg>
+        Организатор
+      </button>
+
+      <div id="adminPrompt" class="glass-card admin-gate panel-anim hidden">
+        <div class="field" style="margin-bottom:12px;">
+          <input id="adminPass" type="password" placeholder="Пароль организатора">
+        </div>
+        <button id="unlockAdminBtn" class="btn btn-glass" style="margin-top:0;">Открыть панель</button>
+      </div>
+
+      <div id="adminPanel" class="glass-card admin-gate panel-anim hidden">
+        <div id="adminSummary" class="participants-count"></div>
+        <button id="toggleUsersBtn" class="btn btn-glass" style="margin-top:0;margin-bottom:8px;">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          Список участников
+        </button>
+        <div id="adminUsersList" class="admin-list-box panel-anim hidden"></div>
+        <button id="drawBtn" class="btn btn-accent" style="margin-top:10px;">
+          <svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+          Запустить жеребьёвку
+        </button>
+        <button id="resetBtn" class="btn btn-warn">
+          <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          Сбросить тест
+        </button>
+        <button id="lockAdminBtn" class="btn btn-glass">Скрыть панель</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="santa.js"></script>
+</body>
+</html>
