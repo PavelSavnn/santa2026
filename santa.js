@@ -1,5 +1,5 @@
 const DB_URL = "https://santa-98402-default-rtdb.europe-west1.firebasedatabase.app/santa2026";
-const ADMIN_PASS = "santa2026";
+const ADMIN_PASS = "676767";
 const DEVICE_STORAGE_KEY = "santa_device_id";
 
 let db = { users: {}, isDrawn: false };
