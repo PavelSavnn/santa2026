@@ -1,486 +1,554 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Тайный Санта 2026</title>
-  <style>
-    :root {
-      --bg: #090c12;
-      --glass: rgba(24, 29, 39, 0.58);
-      --glass-high: rgba(36, 43, 58, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-highlight: rgba(255, 255, 255, 0.22);
-      --accent: #ff9f96;
-      --accent-dark: #451512;
-      --tree: #6ee7b7;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-    }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тайный Санта 2026</title>
+  <style>
+    :root {
+      --bg1: #0b1220;
+      --bg2: #132238;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
 
-    * {
-      box-sizing: border-box;
-      font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    body {
-      margin: 0;
-      padding: 24px 16px 40px;
-      min-height: 100vh;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.16), transparent 42%),
-        radial-gradient(circle at 82% 18%, rgba(251, 113, 133, 0.14), transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12), transparent 50%),
-        var(--bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      overflow-x: hidden;
-    }
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(34, 197, 94, 0.14), transparent 45%),
+        linear-gradient(145deg, var(--bg1), var(--bg2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
 
-    #fxCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10000;
+    }
 
-    .wrapper {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 440px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
+    .wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      animation: smoothAppear 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-    .header {
-      text-align: center;
-      margin-bottom: 18px;
-      animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    @keyframes smoothAppear {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 20px;
-      border-radius: 999px;
-      background: var(--glass);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 10px 30px rgba(0, 0, 0, 0.35);
-      margin-bottom: 10px;
-    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
 
-    .brand-pill h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
+    .tree-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      transform-origin: 50% 90%;
+      animation: swayTree 3.6s ease-in-out infinite;
+    }
 
-    .tree-icon {
-      color: var(--tree);
-      width: 24px;
-      height: 24px;
-      transform-origin: bottom center;
-      animation: treeSway 3.8s ease-in-out infinite;
-    }
+    @keyframes swayTree {
+      0%, 100% { transform: rotate(-3.5deg); }
+      50% { transform: rotate(3.5deg); }
+    }
 
-    @keyframes treeSway {
-      0%, 100% { transform: rotate(-2.5deg); }
-      50% { transform: rotate(2.5deg); }
-    }
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
 
-    .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(14px);
-    }
+    .sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
 
-    .glass-card {
-      background: var(--glass);
-      backdrop-filter: blur(24px) saturate(155%);
-      -webkit-backdrop-filter: blur(24px) saturate(155%);
-      border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      padding: 24px;
-      box-shadow:
-        inset 0 1px 0 var(--glass-highlight),
-        0 18px 45px rgba(0, 0, 0, 0.45);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
-    }
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
 
-    .panel-anim {
-      animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 12px;
+      transition: color 0.2s ease;
+    }
 
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    input, textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, transform 0.18s ease;
+    }
 
-    .field { margin-bottom: 16px; }
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      background: rgba(15, 23, 42, 0.85);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
 
-    .field label {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
-      opacity: 0.85;
-      margin-bottom: 8px;
-      padding-left: 2px;
-    }
+    textarea {
+      resize: vertical;
+      min-height: 82px;
+      max-height: 220px;
+    }
 
-    input, textarea {
-      width: 100%;
-      background: var(--glass-high);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text);
-      padding: 13px 16px;
-      border-radius: 15px;
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
+    .btn {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.2s ease;
+    }
 
-    input::placeholder, textarea::placeholder { color: rgba(156, 163, 175, 0.65); }
+    .btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
 
-    input:focus, textarea:focus {
-      background: rgba(45, 54, 72, 0.85);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(255, 159, 150, 0.14);
-    }
+    .btn:active {
+      transform: scale(0.97) translateY(0);
+    }
 
-    textarea { resize: vertical; }
+    .btn-accent {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #061322;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+    }
 
-    .hint-gray {
-      margin-top: 6px;
-      padding-left: 4px;
-      font-size: 12px;
-      line-height: 1.4;
-      color: #6b7280;
-    }
+    .btn-success {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #051b0d;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+    }
 
-    .btn {
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 18px;
-      border-radius: 15px;
-      border: 1px solid transparent;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
-    }
+    .btn-warn {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
 
-    .btn:hover { transform: translateY(-1px); }
-    .btn:active { transform: translateY(1px) scale(0.985); }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
 
-    .btn-accent {
-      background: var(--accent);
-      color: var(--accent-dark);
-      box-shadow: 0 8px 22px rgba(255, 159, 150, 0.22);
-    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text);
+    }
 
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.12);
-      color: var(--text);
-      margin-top: 10px;
-    }
+    .hidden {
+      display: none !important;
+    }
 
-    .btn-glass:hover { background: rgba(255, 255, 255, 0.14); }
+    .profile-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-    .btn-warn {
-      background: rgba(248, 113, 113, 0.14);
-      border-color: rgba(248, 113, 113, 0.28);
-      color: #fca5a5;
-      margin-top: 8px;
-    }
+    .profile-box .btn {
+      width: auto;
+      margin-top: 0;
+      padding: 8px 12px;
+      font-size: 12.5px;
+    }
 
-    .profile-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      margin-bottom: 16px;
-    }
+    .wait-box {
+      text-align: center;
+      padding: 18px 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      color: var(--muted);
+      font-size: 13.5px;
+      animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-    .avatar-circle {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: rgba(110, 231, 183, 0.14);
-      border: 1px solid rgba(110, 231, 183, 0.28);
-      color: var(--tree);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+    .result-card {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      border-radius: 16px;
+      padding: 16px;
+      animation: fadeSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-    .wait-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.45;
-    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    .target-box {
-      padding: 18px;
-      border-radius: 20px;
-      background: rgba(255, 159, 150, 0.09);
-      border: 1px solid rgba(255, 159, 150, 0.26);
-    }
+    .target-caption {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #86efac;
+      margin-bottom: 6px;
+    }
 
-    .target-caption {
-      font-size: 12px;
-      color: var(--accent);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .target-caption svg {
+      fill: currentColor;
+    }
 
-    .target-person {
-      font-size: 21px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 12px;
-    }
+    .target-person {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
 
-    .target-wish-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .target-wish-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
 
-    .target-wish {
-      background: rgba(0, 0, 0, 0.26);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--text);
-      white-space: pre-wrap;
-    }
+    .target-wish {
+      font-size: 14px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
 
-    .footer-area { margin-top: auto; padding-top: 40px; text-align: center; }
+    .admin-divider {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
 
-    .admin-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: #6b7280;
-      font-size: 12px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
+    .admin-box {
+      margin-top: 12px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px;
+      animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-    .admin-btn:hover {
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(255, 255, 255, 0.08);
-    }
+    .admin-summary {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
 
-    .admin-gate { margin-top: 12px; text-align: left; border-radius: 22px; }
+    .admin-list-box {
+      margin-top: 10px;
+      background: rgba(9, 14, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 6px;
+      resize: vertical;
+      overflow-y: auto;
+      min-height: 92px;
+      max-height: 420px;
+      animation: fadeSlideIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-    .participants-count {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 12px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.05);
-    }
+    .admin-user-row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 13.5px;
+      transition: background 0.18s ease;
+    }
 
-    .admin-list-box {
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 220px;
-      overflow-y: auto;
-    }
+    .admin-user-row:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
 
-    .admin-user-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--glass-high);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text);
-    }
+    .admin-user-row:last-child {
+      border-bottom: none;
+    }
 
-    .admin-user-num {
-      font-size: 12px;
-      color: var(--muted);
-      min-width: 22px;
-    }
+    .admin-user-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-    .admin-empty-msg {
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      padding: 8px 4px;
-    }
+    .admin-user-num {
+      color: var(--muted);
+      font-size: 12px;
+    }
 
-    .hidden { display: none !important; }
-    svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
-  </style>
+    .admin-empty-msg {
+      padding: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .ip-spoiler {
+      margin-left: 18px;
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      filter: blur(4.5px);
+      transition: filter 0.25s ease, background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .ip-spoiler:hover {
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .ip-spoiler:active {
+      transform: scale(0.97);
+    }
+
+    .ip-spoiler.revealed {
+      filter: none;
+      color: #e2e8f0;
+      user-select: text;
+    }
+
+    .admin-row-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .admin-row-btns .btn {
+      margin-top: 0;
+      flex: 1;
+      font-size: 13px;
+      padding: 9px 10px;
+    }
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9998;
+      animation: fadeInModal 0.22s ease;
+    }
+
+    .modal-overlay.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: rgba(20, 29, 46, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      color: #f8fafc;
+      animation: modalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal-text {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-actions .btn {
+      margin-top: 0;
+      flex: 1;
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.93) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+  </style>
 </head>
 <body>
-  <canvas id="fxCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
 
-  <div class="wrapper">
-    <div class="header">
-      <div class="brand-pill">
-        <svg class="tree-icon" viewBox="0 0 24 24">
-          <path d="M12 2L6.5 10H9.8L5.2 16.5H10.5V21H13.5V16.5H18.8L14.2 10H17.5L12 2Z"/>
-        </svg>
-        <h1>Тайный Санта 2026</h1>
-      </div>
-      <div>
-        <div class="status-chip">
-          <svg viewBox="0 0 24 24" style="width:14px;height:14px;">
-            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
-          </svg>
-          <span id="status">Участников: 0</span>
-        </div>
-      </div>
-    </div>
+  <main class="wrap">
+    <div class="header">
+      <svg class="tree-icon" viewBox="0 0 64 64" fill="none">
+        <rect x="28" y="50" width="8" height="10" rx="2" fill="#92400e" />
+        <polygon points="32,8 14,32 50,32" fill="#16a34a" />
+        <polygon points="32,20 11,42 53,42" fill="#15803d" />
+        <polygon points="32,32 9,52 55,52" fill="#166534" />
+        <circle cx="32" cy="7" r="4" fill="#facc15" />
+        <circle cx="25" cy="29" r="2.6" fill="#38bdf8" />
+        <circle cx="39" cy="36" r="2.6" fill="#f43f5e" />
+        <circle cx="22" cy="46" r="2.6" fill="#fbbf24" />
+        <circle cx="42" cy="47" r="2.6" fill="#38bdf8" />
+      </svg>
+      <div>
+        <h1>Тайный Санта 2026</h1>
+      </div>
+    </div>
 
-    <div class="glass-card">
-      <div id="auth" class="panel-anim">
-        <div class="field">
-          <label>
-            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-            Имя и фамилия
-          </label>
-          <input id="name" placeholder="Тунтун Сахур">
-        </div>
+    <div class="status-bar">
+      <span id="status">Участников: 0</span>
+    </div>
 
-        <div class="field">
-          <label>
-            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
-            PIN-код (4 цифры)
-          </label>
-          <input id="pin" type="number" placeholder="••••">
-        </div>
+    <section id="auth">
+      <label for="name">Имя и фамилия (ровно 2 слова)</label>
+      <input id="name" type="text" placeholder="ТунТун Сахур" autocomplete="off" />
 
-        <div class="field">
-          <label>
-            <svg viewBox="0 0 24 24"><path d="M20 7h-2.18A3 3 0 0 0 15 3c-1.3 0-2.4.84-2.82 2H11.82A3 3 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v3a1 1 0 0 0 1 1h1v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2z"/></svg>
-            Пожелание к подарку
-          </label>
-          <textarea id="wish" rows="3" placeholder="Напиши пожелание..."></textarea>
-          <div class="hint-gray">Если входишь повторно, писать желание не обязательно.</div>
-        </div>
+      <label for="pin">PIN-код (4 цифры)</label>
+      <input id="pin" type="text" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" />
 
-        <button id="loginBtn" class="btn btn-accent">
-          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-          Войти / Сохранить
-        </button>
-      </div>
+      <label for="wish">Пожелание к подарку</label>
+      <textarea id="wish" placeholder="Что хотелось бы получить..."></textarea>
 
-      <div id="cabinet" class="panel-anim hidden">
-        <div class="profile-box">
-          <div class="avatar-circle">
-            <svg viewBox="0 0 24 24" style="width:22px;height:22px;">
-              <path d="M12 2L6.5 10H9.8L5.2 16.5H10.5V21H13.5V16.5H18.8L14.2 10H17.5L12 2Z"/>
-            </svg>
-          </div>
-          <div id="meInfo" style="font-size:14px;line-height:1.4;"></div>
-        </div>
+      <button id="loginBtn" class="btn btn-accent">Войти / Зарегистрироваться</button>
+    </section>
 
-        <div id="waitBox" class="wait-box">
-          <svg viewBox="0 0 24 24" style="width:20px;height:20px;color:var(--tree);">
-            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
-          </svg>
-          <span>Жеребьёвка ещё не проведена. Как только организатор запустит её, здесь появятся получатель и его пожелание.</span>
-        </div>
+    <section id="cabinet" class="hidden">
+      <div class="profile-box">
+        <div id="meInfo"></div>
+        <button id="logoutBtn" class="btn btn-glass">Выйти</button>
+      </div>
 
-        <div id="result" class="target-box panel-anim hidden"></div>
+      <div id="waitBox" class="wait-box">
+        Профиль сохранён. Ждём, когда организатор проведёт жеребьёвку.
+      </div>
 
-        <button id="logoutBtn" class="btn btn-glass">
-          <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
-          Выйти
-        </button>
-      </div>
-    </div>
+      <div id="result" class="result-card hidden"></div>
+    </section>
 
-    <div class="footer-area">
-      <button id="toggleAdminBtn" class="admin-btn">
-        <svg viewBox="0 0 24 24" style="width:14px;height:14px;">
-          <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/>
-        </svg>
-        Организатор
-      </button>
+    <section class="admin-divider">
+      <button id="toggleAdminBtn" class="btn btn-glass">Панель организатора</button>
 
-      <div id="adminPrompt" class="glass-card admin-gate panel-anim hidden">
-        <div class="field" style="margin-bottom:12px;">
-          <input id="adminPass" type="password" placeholder="Пароль организатора">
-        </div>
-        <button id="unlockAdminBtn" class="btn btn-glass" style="margin-top:0;">Открыть панель</button>
-      </div>
+      <div id="adminPrompt" class="admin-box hidden">
+        <label for="adminPass" style="margin-top:0">Пароль организатора</label>
+        <input id="adminPass" type="password" placeholder="Введите пароль" />
+        <button id="unlockAdminBtn" class="btn btn-accent">Открыть панель</button>
+      </div>
 
-      <div id="adminPanel" class="glass-card admin-gate panel-anim hidden">
-        <div id="adminSummary" class="participants-count"></div>
-        <button id="toggleUsersBtn" class="btn btn-glass" style="margin-top:0;margin-bottom:8px;">
-          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-          Список участников
-        </button>
-        <div id="adminUsersList" class="admin-list-box panel-anim hidden"></div>
-        <button id="drawBtn" class="btn btn-accent" style="margin-top:10px;">
-          <svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
-          Запустить жеребьёвку
-        </button>
-        <button id="resetBtn" class="btn btn-warn">
-          <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
-          Сбросить тест
-        </button>
-        <button id="lockAdminBtn" class="btn btn-glass">Скрыть панель</button>
-      </div>
-    </div>
-  </div>
+      <div id="adminPanel" class="admin-box hidden">
+        <div id="adminSummary" class="admin-summary"></div>
+        <button id="toggleUsersBtn" class="btn btn-glass">Список участников</button>
+        <div id="adminUsersList" class="admin-list-box hidden"></div>
 
-  <script src="santa.js"></script>
+        <div class="admin-row-btns">
+          <button id="drawBtn" class="btn btn-success">Провести жеребьёвку</button>
+          <button id="resetBtn" class="btn btn-danger">Сбросить тест</button>
+        </div>
+        <button id="lockAdminBtn" class="btn btn-glass">Скрыть панель</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="uiModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div id="uiModalTitle" class="modal-title">Уведомление</div>
+      <div id="uiModalText" class="modal-text"></div>
+      <div id="uiModalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="santa.js"></script>
 </body>
 </html>
+
+
