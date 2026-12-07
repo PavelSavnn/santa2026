@@ -4,6 +4,45 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 — Страница не найдена • Тайный Санта 2026</title>
+  <script>
+    (function () {
+      var known = ["account", "extra", "admin"];
+      var pathname = window.location.pathname || "/";
+      var parts = pathname.split("/").filter(Boolean);
+      var isGh = window.location.hostname.endsWith(".github.io");
+
+      var savedBase = null;
+      try {
+        savedBase = localStorage.getItem("santa_base_path");
+      } catch (e) {}
+
+      var basePath = "/";
+      if (savedBase && savedBase.startsWith("/") && savedBase.endsWith("/") && pathname.startsWith(savedBase)) {
+        basePath = savedBase;
+      } else if (isGh && parts.length > 1) {
+        basePath = "/" + parts[0] + "/";
+      } else if (isGh && parts.length === 1 && known.indexOf(parts[0]) === -1) {
+        basePath = "/";
+      }
+
+      var matchedRoute = null;
+      if (parts.length === 1 && known.indexOf(parts[0]) !== -1) {
+        basePath = "/";
+        matchedRoute = "/" + parts[0];
+      } else if (isGh && parts.length === 2 && known.indexOf(parts[1]) !== -1) {
+        basePath = "/" + parts[0] + "/";
+        matchedRoute = "/" + parts[1];
+      }
+
+      if (matchedRoute) {
+        var target = basePath + "?r=" + encodeURIComponent(matchedRoute) + (window.location.hash || "");
+        window.location.replace(target);
+        return;
+      }
+
+      window.__SANTA_404_HOME__ = basePath;
+    })();
+  </script>
   <style>
     :root {
       --bg1: #0b1220;
@@ -357,11 +396,7 @@
 
   <script>
     (function () {
-      const parts = window.location.pathname.split("/").filter(Boolean);
-      const homeUrl = (window.location.hostname.endsWith("github.io") && parts.length > 0)
-        ? "/" + parts[0] + "/"
-        : "/";
-
+      const homeUrl = window.__SANTA_404_HOME__ || "/";
       const homeLink = document.getElementById("homeLink");
       if (homeLink) homeLink.setAttribute("href", homeUrl);
 
