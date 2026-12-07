@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 — Страница не найдена • Тайный Санта 2026</title>
   <script>
+    var APP_VERSION = "2.4";
+  </script>
+  <script>
     (function () {
       var known = ["account", "extra", "admin"];
       var pathname = window.location.pathname || "/";
@@ -392,10 +395,13 @@
     </div>
   </main>
 
-  <footer class="app-version">v2.1</footer>
+  <footer id="appVersion" class="app-version"></footer>
 
   <script>
     (function () {
+      const verEl = document.getElementById("appVersion");
+      if (verEl) verEl.textContent = "v" + (window.APP_VERSION || "2.4");
+
       const homeUrl = window.__SANTA_404_HOME__ || "/";
       const homeLink = document.getElementById("homeLink");
       if (homeLink) homeLink.setAttribute("href", homeUrl);
