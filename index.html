@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Тайный Санта 2026</title>
   <script>
+    var APP_VERSION = "2.4";
+    window.__SANTA_VERSION__ = APP_VERSION;
+  </script>
+  <script>
     (function () {
       var known = ["account", "extra", "admin"];
       var pathname = window.location.pathname || "/";
@@ -1299,7 +1303,7 @@
     </section>
   </main>
 
-  <footer class="app-version">v2.1</footer>
+  <footer id="appVersion" class="app-version"></footer>
 
   <div id="uiModal" class="modal-overlay hidden">
     <div class="modal-card">
@@ -1318,6 +1322,15 @@
     </div>
   </div>
 
-  <script src="santa.js?v=2.2"></script>
+  <script>
+    (function () {
+      var v = window.__SANTA_VERSION__ || "2.4";
+      var verEl = document.getElementById("appVersion");
+      if (verEl) verEl.textContent = "v" + v;
+      var s = document.createElement("script");
+      s.src = "santa.js?v=" + encodeURIComponent(v);
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>
