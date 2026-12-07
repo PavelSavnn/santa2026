@@ -2,8 +2,8 @@ const { webcrypto, createHash, timingSafeEqual, randomInt } = require("node:cryp
 const crypto = webcrypto;
 
 const DEFAULT_DB_URL = "https://santa-98402-default-rtdb.europe-west1.firebasedatabase.app/santa2026";
-const SERVER_VERSION = "2.1";
-const MIN_CLIENT_VERSION = "2.1";
+const SERVER_VERSION = "2.4";
+const MIN_CLIENT_VERSION = "2.4";
 const DB_TIMEOUT_MS = 8000;
 
 class StageError extends Error {
