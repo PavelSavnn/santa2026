@@ -1,5 +1,5 @@
 const API_URL = "https://santa2026.pavel-sav2012.workers.dev";
-const CLIENT_VERSION = "2.1";
+const CLIENT_VERSION = "2.2";
 const DEVICE_STORAGE_KEY = "santa_device_id";
 const BG_SNOW_KEY = "santa_bg_snow";
 const CURSOR_SNOW_KEY = "santa_cursor_snow";
