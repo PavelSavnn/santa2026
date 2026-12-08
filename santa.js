@@ -1,4 +1,4 @@
-const API_URL = "https://santa2026.vercel.app";
+const API_URL = "https://santa2026.vercel.app/api/santa";
 const CLIENT_VERSION = "2.4";
 const DEVICE_STORAGE_KEY = "santa_device_id";
 const BG_SNOW_KEY = "santa_bg_snow";
