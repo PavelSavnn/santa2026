@@ -2,8 +2,8 @@ const { webcrypto, createHash, timingSafeEqual, randomInt } = require("node:cryp
 const crypto = webcrypto;
 
 const DEFAULT_DB_URL = "https://santa-98402-default-rtdb.europe-west1.firebasedatabase.app/santa2026";
-const SERVER_VERSION = "2.4";
-const MIN_CLIENT_VERSION = "2.4";
+const SERVER_VERSION = "2.1";
+const MIN_CLIENT_VERSION = "2.1";
 const DB_TIMEOUT_MS = 8000;
 
 class StageError extends Error {
@@ -456,3 +456,17 @@ module.exports = async function handler(req, res) {
 
     if (action === "admin_reset") {
       if (!checkAdmin(body.adminPass)) {
+        return jsonRes(res, { error: "Неверный пароль организатора." }, 403);
+      }
+      await writeDb({ users: {}, isDrawn: false, assignments: {} });
+      return jsonRes(res, { ok: true });
+    }
+
+    return jsonRes(res, { ok: false, stage: "request", error: "Неизвестное действие" }, 400);
+  } catch (err) {
+    const stage = err instanceof StageError ? err.stage : "server";
+    const httpStatus = err instanceof StageError ? err.httpStatus : 500;
+    const message = err instanceof Error && err.message ? err.message : "Внутренняя ошибка сервера";
+    return jsonRes(res, { ok: false, stage, error: message }, httpStatus);
+  }
+};
