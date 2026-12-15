@@ -513,7 +513,7 @@ async function apiCall(payload, timeoutMs = 15000) {
   try {
     res = await fetch(API_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload),
       cache: "no-store",
       signal: controller.signal
