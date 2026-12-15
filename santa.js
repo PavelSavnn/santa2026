@@ -1,5 +1,5 @@
-const API_URL = "https://santa2026.vercel.app/api/santa";
-const CLIENT_VERSION = "2.4";
+const API_URL = "https://script.google.com/macros/s/AKfycbyWQu8i3Nkjl2kPgKUXL3kcpVTMySKTTnTDpcFA1FHBsB1mgJmvLoc8BluFSsqvLiWNsQ/exec";
+const CLIENT_VERSION = window.__SANTA_VERSION__ || "2.5";
 const DEVICE_STORAGE_KEY = "santa_device_id";
 const BG_SNOW_KEY = "santa_bg_snow";
 const CURSOR_SNOW_KEY = "santa_cursor_snow";
@@ -103,6 +103,7 @@ let currentKey = safeStorageGet("santa_win11_current") || null;
 
 let handshakeDone = false;
 let isHandshaking = false;
+let isPulling = false;
 let connectionModalShown = false;
 
 const PARTICIPANT_MAX_ATTEMPTS = 3;
@@ -678,12 +679,13 @@ async function performHandshake(interactive = true) {
 }
 
 async function pullState() {
-  if (isHandshaking) return;
+  if (isHandshaking || isPulling) return;
   if (!handshakeDone) {
     await performHandshake(false);
     return;
   }
 
+  isPulling = true;
   try {
     const data = await apiCall({
       action: "state",
@@ -699,12 +701,14 @@ async function pullState() {
     if (!connectionModalShown) {
       connectionModalShown = true;
       await showHandshakeModal(
-        "Потеряна связь с системой",
+        "Проблема связи с сервером",
         formatHandshakeErrorMessage(err),
         "Повторить",
         () => performHandshake(true)
       );
     }
+  } finally {
+    isPulling = false;
   }
 }
 
